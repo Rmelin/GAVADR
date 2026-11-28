@@ -635,10 +635,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .activity-page { max-width: 1450px; margin: 0 auto; }
 .login-overview { margin-bottom: .85rem; overflow: hidden; }
 .login-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
-.login-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: center; padding: 1rem 1.1rem; background: var(--panel); }
-.login-card > div { display: flex; flex-direction: column; gap: .2rem; }
-.login-card small, .login-card time { color: var(--muted); font-size: .62rem; }
-.login-card time { grid-column: 2; }
+.login-grid .login-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: center; padding: 1rem 1.1rem; background: var(--panel); }
+.login-grid .login-card > div { display: flex; flex-direction: column; gap: .2rem; }
+.login-grid .login-card small, .login-grid .login-card time { color: var(--muted); font-size: .62rem; }
+.login-grid .login-card time { grid-column: 2; }
 .status-dot--inactive { background: var(--muted); box-shadow: none; }
 .activity-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin-bottom: .85rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .activity-filters label { display: grid; gap: .35rem; min-width: 155px; color: var(--muted); font-size: .62rem; }
