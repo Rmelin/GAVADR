@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.core.config import get_settings
 from app.db.base import Base
+from app.db.startup import connect_for_migrations
 from app.models import (  # noqa: F401
     Address, AppSetting, Attachment, AuditLog, ClosureArea, ClosureAreaAddress, ClosureAreaValve, ClosureScenario, ClosureScenarioArea, ClosureScenarioValve,
     Incident, IncidentUpdate, InquiryAttachment, MapCorrectionAttachment, Notification, Pipe, PlannedShutdown, PlannedShutdownAddress,
@@ -15,7 +16,7 @@ from app.models import (  # noqa: F401
 config = context.config
 config.set_main_option("sqlalchemy.url", get_settings().database_url)
 if config.config_file_name:
-    fileConfig(config.config_file_name)
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 
@@ -55,9 +56,14 @@ async def run_async_migrations() -> None:
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
     )
-    async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
-    await connectable.dispose()
+    try:
+        connection = await connect_for_migrations(connectable)
+        try:
+            await connection.run_sync(do_run_migrations)
+        finally:
+            await connection.close()
+    finally:
+        await connectable.dispose()
 
 
 if context.is_offline_mode():

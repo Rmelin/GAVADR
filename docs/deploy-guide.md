@@ -195,6 +195,10 @@ $COMPOSE ps
 
 Backend venter på PostgreSQL og kører automatisk `alembic upgrade head` før API'et starter. Frontend publiceres kun på serverens `127.0.0.1:8080`; ekstern adgang går gennem tunnelen.
 
+Ved midlertidige DNS- eller forbindelsesfejl under opstart forsøger backend databaseforbindelsen op til 30 gange med 2 sekunders pause. Selve migrationerne genforsøges ikke. En vedvarende fejl afslutter opstarten og vises i backend-loggen. Nginx genopfrisker backendens Docker-DNS-adresse hvert 5. sekund, så en ny backend-IP ikke kræver genstart af frontend.
+
+Hvis login giver `502`, kontrollér først `docker compose logs --tail=100 backend db` og `docker compose ps`. `socket.gaierror` betyder, at et værtsnavn ikke kunne slås op; find værtsnavnet i den fulde traceback og kontrollér databasekonfigurationen samt at backend og db er på samme Compose-netværk. Vedvarende DNS-fejl eller en forkert konfiguration kræver en rettelse på installationen. Del aldrig adgangskoder eller en uredigeret `.env` i logs.
+
 ### UGREEN Docker GUI
 
 UGREEN registrerer ikke nødvendigvis et Compose-projekt i GUI'en, når det er oprettet via SSH. Filen `docker-compose.ugreen.yml` samler image-overridet og tunnelprofilen i én konfiguration, som kan importeres i GUI'en.
